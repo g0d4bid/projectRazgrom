@@ -70,7 +70,7 @@ def main():
     tap("Неделя")
     node("Предыдущая неделя")
     # Select the only day with one task.
-    target = next(n.get("text") for n in tree().iter("node") if re.search(r" · 1$",n.get("text","")))
+    target = next(n.get("content-desc") for n in tree().iter("node") if re.search(r" · 1$",n.get("content-desc","")))
     tap(target)
     tap("Выполнить ·",True)
     node("Выполнена ·",True)
